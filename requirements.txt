@@ -1,0 +1,4 @@
+mcp>=1.0.0
+jsonschema>=4.0.0
+pywin32>=306
+tomlkit>=0.12.0
