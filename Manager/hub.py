@@ -18,6 +18,7 @@ TITLE = {
     "gemini": "Gemini CLI",
     "cursor": "Cursor",
     "desktop": "Claude Desktop",
+    "dsh": "DeepSeek Harness",
 }
 DEFAULTS = {}
 SECRETS = re.compile(
@@ -42,6 +43,10 @@ def paths(home=None, app=None):
 
 
 def installed(k, p):
+    import dsh_adapter
+
+    if dsh_adapter.is_dsh(k):
+        return p.is_file() or p.parent.is_dir()
     if k.startswith(("ext_", "extcode_")):
         return p.is_file()
     if k == "gemini":
@@ -93,6 +98,10 @@ def unique(pairs):
 
 
 def parse(k, b):
+    import dsh_adapter
+
+    if dsh_adapter.is_dsh(k):
+        return {key(k): dsh_adapter.parse_servers(b)}
     if b is None:
         return {}
     s = b.decode("utf-8-sig")
@@ -140,6 +149,10 @@ def atomic(p, b, was):
 
 def render(k, b, ops, *, json_field=None):
     """Modify only MCP entries, preserving sibling settings and checking decoded equivalence."""
+    import dsh_adapter
+
+    if dsh_adapter.is_dsh(k):
+        return dsh_adapter.render(b, ops)
     original = parse(k, b)
     new = parse(k, b)
     field = json_field or key(k)
@@ -299,9 +312,12 @@ class Hub:
         self.root = root
         self.appdata = app
         self.paths = paths(home, app)
-        import endpoints
+        import endpoints, dsh_adapter
 
         endpoints.read(self)
+        for k, title, patch_path in dsh_adapter.profiles(self.home):
+            self.paths[k] = patch_path
+            self.titles[k] = title
         self.active = {
             k
             for k, p in self.paths.items()

@@ -14,8 +14,13 @@ NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}")
 
 
 def roots(h):
+    custom = getattr(h, "skill_dirs", {})
+    dsh_skills = h.home / ".dsh/skills"
+    has_dsh_custom = dsh_skills.exists() and any(
+        p.exists() and p.resolve() == dsh_skills.resolve() for p in custom.values()
+    )
     return {
-        **getattr(h, "skill_dirs", {}),
+        **custom,
         LIB: h.root / "Skills",
         "Codex": h.home / ".codex/skills",
         "Claude Code": h.home / ".claude/skills",
@@ -23,6 +28,7 @@ def roots(h):
         "Gemini CLI": h.home / ".gemini/skills",
         "VS Code": h.home / ".copilot/skills",
         "Cursor": h.home / ".cursor/skills",
+        **({} if has_dsh_custom else {"DeepSeek Harness": dsh_skills}),
         "通用目录": h.home / ".agents/skills",
     }
 

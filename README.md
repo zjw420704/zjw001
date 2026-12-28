@@ -30,6 +30,7 @@
 - **Antigravity**（`~/.gemini/config/mcp_config.json`、`~/.gemini/config/skills.json`、`~/.gemini/config/config.json`）
 - **Codex**（`~/.codex/config.toml`、`~/.codex/skills`）
 - **Claude Code**（`~/.claude.json`、`~/.claude/skills`、`~/.claude/settings.json`）
+- **DeepSeek Harness**（`~/.dsh/profiles/*/cordis.patch.yml` 的 `@deepseek-ai/dsh-mcp-client` 托管块、`~/.dsh/skills`）
 - **VS Code**（`%APPDATA%/Code/User/mcp.json`、`~/.copilot/skills`）
 - **Cursor**（`~/.cursor/mcp.json`、`~/.cursor/skills`）
 - **Gemini CLI**（`~/.gemini/settings.json`、`~/.gemini/skills`）
@@ -75,6 +76,7 @@ python Manager/app.pyw
 │   ├── skill_center.py     # Skills 扫描与目录管理
 │   ├── library.py          # 技能集中入库与多端同步事务
 │   ├── agy_adapter.py      # Antigravity 发现规则与白名单适配
+│   ├── dsh_adapter.py      # DeepSeek Harness Cordis YAML 托管块适配
 │   ├── compatibility.py    # MCP stdio 协议握手与 Schema 预检/复检
 │   ├── conflicts.py        # 跨来源同名技能冲突检测
 │   ├── controls.py         # 联接发布/撤销与安全切换原语
@@ -91,7 +93,7 @@ python Manager/app.pyw
 
 ```powershell
 cd Manager
-python -m unittest check.py check_controls.py check_skills.py check_matrix.py check_plugins.py
+python -m unittest check.py check_controls.py check_skills.py check_matrix.py check_plugins.py check_dsh.py
 ```
 
 ## License
